@@ -4,7 +4,7 @@
 //                например: https://api.openai.com/v1 или https://openrouter.ai/api/v1
 // AI_API_KEY   — секретный API-ключ провайдера
 // AI_MODEL     — название модели (например: gpt-4o-mini, deepseek/deepseek-chat и т.д.)
-
+// update
 function normalizeChatUrl(rawUrl) {
   const clean = String(rawUrl || '').trim().replace(/\/+$/, '');
   if (!clean) return '';
