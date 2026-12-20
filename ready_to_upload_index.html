@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Toyami Run — Кроссовки для бега и тренировок · Ташкент</title>
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-deep: #070c16;
+      --card: #121b2d;
+      --card-elev: #17233a;
+      --border: #222e46;
+      --border-hi: #314262;
+      --orange: #ff4e00;
+      --orange-hi: #ff6b2b;
+      --orange-soft: rgba(255, 78, 0, 0.14);
+      --lime: #d5f52b;
+      --lime-text: #0b1220;
+      --text: #f3f6ff;
+      --muted: #93a1bc;
+      --danger: #ff4b6e;
+      --ok: #38e58d;
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient animated background orbs (never intercept clicks) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.24;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--orange);
+      top: -140px;
+      right: -120px;
+      animation: driftOne 16s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: #274bff;
+      bottom: 8%;
+      left: -140px;
+      opacity: 0.16;
+      animation: driftTwo 20s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: var(--lime);
+      bottom: -90px;
+      right: 12%;
+      opacity: 0.08;
+      animation: driftOne 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-44px, 52px, 0) scale(1.12); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(56px, -42px, 0) scale(1.08); }
+    }
+
+    /* Sticky header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 18, 32, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(34, 46, 70, 0.8);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 780px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+      }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--text);
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.2px solid var(--orange);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--orange);
+      box-shadow: 0 0 18px rgba(255, 78, 0, 0.28);
+      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--ease);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-10deg) scale(1.08);
+      box-shadow: 0 0 26px rgba(255, 78, 0, 0.5);
+    }
+
+    .brand-text {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      color: var(--orange);
+      margin-left: 4px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+      align-items: center;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.24s var(--ease), background 0.24s var(--ease), transform 0.22s var(--spring);
+      overflow: hidden;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-btn.active {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(255, 78, 0, 0.35);
+    }
+
+    .nav-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      margin-left: 5px;
+      vertical-align: middle;
+      animation: pulseDot 1.9s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    /* Main container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 88px;
+    }
+
+    @media (min-width: 780px) {
+      main {
+        padding: 28px 24px 96px;
+      }
+    }
+
+    .view {
+      display: none;
+      animation: viewEnter 0.42s var(--ease);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 13px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.22s var(--ease), box-shadow 0.25s var(--ease), border-color 0.22s var(--ease);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(255, 78, 0, 0.34);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(255, 78, 0, 0.44);
+    }
+
+    .btn-outline {
+      background: rgba(18, 27, 45, 0.72);
+      color: var(--text);
+      border: 1.5px solid var(--border-hi);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13.5px;
+      border-radius: 11px;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--lime-text);
+      box-shadow: 0 8px 22px rgba(213, 245, 43, 0.25);
+    }
+
+    .btn-lime:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    /* Ripple & spark effects (never block clicks) */
+    .fx-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      transform: scale(0);
+      animation: rippleOut 0.58s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleOut {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    .fx-spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparkFly 0.55s var(--ease) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) scale(0.2); }
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      padding: 26px 0 30px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 780px) {
+      .hero {
+        padding: 46px 0 42px;
+      }
+    }
+
+    .hero-watermark {
+      position: absolute;
+      right: -18px;
+      bottom: -24px;
+      font-size: clamp(120px, 28vw, 290px);
+      font-weight: 950;
+      letter-spacing: -0.05em;
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 78, 0, 0.14);
+      pointer-events: none;
+      user-select: none;
+      animation: ghostSlide 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes ghostSlide {
+      from { transform: translate3d(0, 0, 0); opacity: 0.65; }
+      to { transform: translate3d(-24px, -12px, 0); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(40px, 10vw, 72px);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .hero-desc {
+      margin: 0 0 26px;
+      font-size: 16.5px;
+      color: #c8d2e6;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stagger {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      animation: riseIn 0.65s var(--ease) forwards;
+    }
+
+    .stagger-1 { animation-delay: 0.05s; }
+    .stagger-2 { animation-delay: 0.14s; }
+    .stagger-3 { animation-delay: 0.22s; }
+    .stagger-4 { animation-delay: 0.3s; }
+    .stagger-5 { animation-delay: 0.38s; }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      margin: 18px -16px 26px;
+      background: var(--orange);
+      color: #fff;
+      overflow: hidden;
+      padding: 11px 0;
+      transform: rotate(-0.8deg);
+      box-shadow: 0 10px 30px rgba(255, 78, 0, 0.28);
+    }
+
+    @media (min-width: 780px) {
+      .marquee-wrap {
+        margin: 22px -24px 34px;
+        border-radius: 6px;
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeMove 18s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-track span {
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-right: 26px;
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeMove {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: transform 0.3s var(--spring), border-color 0.28s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 78, 0, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .stat-val {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Section titles */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(24px, 4.5vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .section-link {
+      background: none;
+      border: 0;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    /* Sneaker cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .shoe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.34s var(--spring), border-color 0.28s var(--ease), box-shadow 0.34s var(--ease);
+    }
+
+    .shoe-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 78, 0, 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+      pointer-events: none;
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hi);
+      box-shadow: var(--shadow);
+    }
+
+    .shoe-card:hover::before {
+      opacity: 1;
+    }
+
+    .shoe-stage {
+      height: 158px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(7, 12, 22, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      perspective: 700px;
+      overflow: hidden;
+    }
+
+    .shoe-svg {
+      width: 88%;
+      max-width: 245px;
+      height: auto;
+      filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.45));
+      animation: floatShoe 4.6s ease-in-out infinite;
+      transition: transform 0.22s ease-out;
+      will-change: transform;
+    }
+
+    .shoe-card:nth-child(2n) .shoe-svg { animation-delay: -1.5s; }
+    .shoe-card:nth-child(3n) .shoe-svg { animation-delay: -2.8s; }
+
+    @keyframes floatShoe {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: var(--lime);
+      color: var(--lime-text);
+    }
+
+    .badge-orange {
+      background: var(--orange-soft);
+      color: #ff8e5c;
+      border: 1px solid rgba(255, 78, 0, 0.35);
+    }
+
+    .badge-muted {
+      background: rgba(147, 161, 188, 0.14);
+      color: var(--muted);
+    }
+
+    .shoe-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .shoe-price {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .shoe-sizes {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .shoe-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    /* Steps ("Как это работает") */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 720px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.3s var(--spring), border-color 0.28s var(--ease);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .step-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .step-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Filters bar */
+    .filters-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .filters-bar {
+        grid-template-columns: 200px 200px 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 78, 0, 0.18);
+    }
+
+    /* Quiz */
+    .quiz-shell {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin: 14px 0 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.3%;
+      background: linear-gradient(90deg, var(--orange), var(--lime));
+      border-radius: 999px;
+      transition: width 0.45s var(--ease);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.24s var(--spring), border-color 0.22s var(--ease), background 0.22s var(--ease);
+    }
+
+    .quiz-option:hover {
+      border-color: var(--orange);
+      background: var(--card-elev);
+      transform: translateX(4px);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .size-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .chip-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s var(--spring), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .chip-btn.selected {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    /* Owner panel */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .owner-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (min-width: 780px) {
+      .owner-row {
+        grid-template-columns: 1.2fr 150px 1.6fr 140px auto;
+      }
+    }
+
+    .owner-title {
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: #2f8bff;
+      cursor: pointer;
+    }
+
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    /* AI Chat */
+    .chat-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .chat-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .status-pill.ok .status-dot { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .status-pill.warn .status-dot { background: #ffb020; box-shadow: 0 0 10px #ffb020; }
+    .status-pill.local .status-dot { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+
+    .chat-settings {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      animation: viewEnter 0.3s var(--ease);
+    }
+
+    .chat-settings.open {
+      display: block;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .settings-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .code-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #c9d8f6;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 220px;
+      margin-top: 10px;
+    }
+
+    .chat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+      max-height: 68vh;
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 13px 15px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      animation: msgPop 0.28s var(--spring);
+      word-break: break-word;
+    }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--orange);
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--card-elev);
+      border: 1px solid var(--border-hi);
+      border-bottom-left-radius: 5px;
+      color: var(--text);
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: #fff;
+      border-color: var(--orange);
+    }
+
+    .mini-cards {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-top: 10px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-card {
+      min-width: 195px;
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: bounceDot 1.15s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px 6px;
+      scrollbar-width: none;
+    }
+
+    .quick-prompts::-webkit-scrollbar { display: none; }
+
+    .prompt-chip {
+      white-space: nowrap;
+      border: 1px solid var(--border-hi);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d6e0f5;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s var(--spring);
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      transform: translateY(-2px);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.65);
+      align-items: flex-end;
+    }
+
+    .chat-input {
+      resize: none;
+      max-height: 120px;
+      min-height: 46px;
+      padding: 11px 14px;
+      line-height: 1.4;
+    }
+
+    /* Floating AI button */
+    .fab-ai {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 45;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--orange), #ff7a1f);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255, 78, 0, 0.45);
+      animation: fabFloat 3.4s ease-in-out infinite;
+      transition: opacity 0.25s, transform 0.25s var(--spring);
+    }
+
+    .fab-ai:hover {
+      transform: scale(1.06);
+    }
+
+    .fab-ai.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.9);
+    }
+
+    @keyframes fabFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 9, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transform: scale(0.9) translateY(18px);
+      transition: transform 0.34s var(--spring);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hi);
+      background: var(--card-elev);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      margin: 8px auto 14px;
+      display: block;
+    }
+
+    .check-circle path.ring {
+      stroke: var(--ok);
+      stroke-width: 3.5;
+      fill: none;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      animation: drawStroke 0.65s var(--ease) forwards;
+    }
+
+    .check-circle path.tick {
+      stroke: var(--ok);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: drawStroke 0.45s 0.32s var(--ease) forwards;
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9998;
+      animation: confettiDrop 1.25s ease-out forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate3d(-50%, 30px, 0);
+      background: #17233a;
+      color: #fff;
+      border: 1px solid var(--orange);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.32s var(--spring);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+      border-top: 1px solid rgba(34, 46, 70, 0.65);
+    }
+
+    code.inline {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 10px; }
+    .mt-3 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 10px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .flex-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Toyami Run">
+        <span class="brand-mark">T</span>
+        <span class="brand-text">TOYAMI<span>RUN</span></span>
+      </button>
+      <nav class="nav-tabs" aria-label="Навигация">
+        <button type="button" class="nav-btn active" data-nav="home">Главная</button>
+        <button type="button" class="nav-btn" data-nav="catalog">Каталог</button>
+        <button type="button" class="nav-btn" data-nav="quiz">Подбор</button>
+        <button type="button" class="nav-btn" data-nav="owner">Владелец</button>
+        <button type="button" class="nav-btn" data-nav="chat">ИИ-чат<span class="nav-dot"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ГЛАВНАЯ -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-watermark" aria-hidden="true">RUN</div>
+        <div class="hero-content">
+          <div class="eyebrow stagger stagger-1">Кроссовки для бега и тренировок · Ташкент</div>
+          <h1 class="hero-title stagger stagger-2">Найди свою пару</h1>
+          <p class="hero-sub stagger stagger-3">Твоя пара. Твой темп.</p>
+          <p class="hero-desc stagger stagger-4">Ответь на три вопроса, и мы подберём модели по нагрузке, размеру и бюджету — или спроси сразу у встроенного ИИ-ассистента Toyami AI.</p>
+          <div class="hero-actions stagger stagger-5">
+            <button type="button" class="btn btn-primary" data-nav="quiz">Подобрать</button>
+            <button type="button" class="btn btn-outline" data-nav="catalog">В каталог</button>
+            <button type="button" class="btn btn-outline" data-nav="chat">Спросить ИИ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Твоя пара · Твой темп · Бег и тренировки · Ташкент · Toyami AI ·</span>
+          <span>Твоя пара · Твой темп · Бег и тренировки · Ташкент · Toyami AI ·</span>
+          <span>Твоя пара · Твой темп · Бег и тренировки · Ташкент · Toyami AI ·</span>
+          <span>Твоя пара · Твой темп · Бег и тренировки · Ташкент · Toyami AI ·</span>
+        </div>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-count">6</div>
+          <div class="stat-label">моделей в каталоге</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-min-price">от 780 000 сум</div>
+          <div class="stat-label">цена за пару</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-steps">3</div>
+          <div class="stat-label">вопроса до подборки</div>
+        </div>
+      </div>
+
+      <div class="section-head reveal">
+        <h2 class="section-title">Новое в каталоге</h2>
+        <button type="button" class="section-link" data-nav="catalog">Смотреть все →</button>
+      </div>
+      <div id="home-featured" class="cards-grid reveal"></div>
+
+      <div class="section-head reveal">
+        <h2 class="section-title">Как это работает</h2>
+      </div>
+      <div class="steps-grid reveal">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Ответь на вопросы</h3>
+          <p class="step-desc">Нагрузка, размер и бюджет</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Получи подборку</h3>
+          <p class="step-desc">Модели с ценами и размерами в наличии</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Закажи и поменяй</h3>
+          <p class="step-desc">Оплата при получении</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section id="view-catalog" class="view">
+      <div class="section-head">
+        <h2 class="section-title">Каталог</h2>
+        <span class="muted small" id="catalog-counter">6 моделей</span>
+      </div>
+
+      <div class="filters-bar">
+        <div class="field-group">
+          <label class="field-label" for="filter-brand">Бренд</label>
+          <select id="filter-brand">
+            <option value="all">Все</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-price">Цена до, сум</label>
+          <input id="filter-price" type="number" min="0" step="10000" placeholder="любая" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-cat">Нагрузка</label>
+          <select id="filter-cat">
+            <option value="all">Любая</option>
+            <option value="Бег">Бег</option>
+            <option value="Тренировки">Тренировки</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- ПОДБОР -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-shell">
+        <div class="eyebrow">Умный подбор · Toyami Run</div>
+        <h2 class="section-title" id="quiz-title">Подбор: что будешь делать?</h2>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress"></div>
+        </div>
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <!-- ВЛАДЕЛЕЦ -->
+    <section id="view-owner" class="view">
+      <div class="section-head">
+        <h2 class="section-title">Каталог (владелец)</h2>
+      </div>
+      <div class="subtabs">
+        <button type="button" class="btn btn-primary btn-sm" data-owner-tab="catalog">Каталог</button>
+        <button type="button" class="btn btn-outline btn-sm" data-owner-tab="orders" id="owner-orders-btn">Заказы (0)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="reset-data">Сбросить к исходным</button>
+      </div>
+
+      <div id="owner-catalog-pane">
+        <div id="owner-list"></div>
+
+        <div class="panel-box mt-3">
+          <h3 style="margin: 0 0 12px; font-size: 18px;">Добавить модель</h3>
+          <form id="add-model-form" class="settings-grid">
+            <div class="field-group">
+              <label class="field-label" for="new-name">Название</label>
+              <input id="new-name" type="text" placeholder="Например: Бренд A Марафон" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-brand">Бренд</label>
+              <input id="new-brand" type="text" placeholder="Бренд A" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-cat">Категория</label>
+              <select id="new-cat">
+                <option value="Бег">Бег</option>
+                <option value="Тренировки">Тренировки</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-price">Цена, сум</label>
+              <input id="new-price" type="number" min="100000" step="10000" value="840000" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-stock">Размеры и остатки</label>
+              <input id="new-stock" type="text" value="40:2, 41:3, 42:2, 43:2" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="new-style">Расцветка</label>
+              <select id="new-style">
+                <option value="white-orange">Белый / оранжевый</option>
+                <option value="orange-dark">Оранжевый / чёрный</option>
+                <option value="navy-lime">Тёмный / лайм</option>
+                <option value="navy-orange">Тёмный / оранжевый</option>
+                <option value="white-lime">Белый / лайм</option>
+              </select>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary btn-sm">Добавить в каталог</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="owner-orders-pane" class="hidden">
+        <div id="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- ИИ-ЧАТ -->
+    <section id="view-chat" class="view">
+      <div class="chat-layout">
+        <div class="chat-topbar">
+          <div>
+            <h2 class="section-title" style="font-size: 24px;">Toyami AI</h2>
+            <div class="muted small">Консультант по кроссовкам, бегу и любым вопросам</div>
+          </div>
+          <div class="chat-status-wrap">
+            <span class="status-pill local" id="ai-mode-badge">
+              <span class="status-dot"></span>
+              <span id="ai-mode-label">Vercel API</span>
+            </span>
+            <button type="button" class="btn btn-outline btn-sm" data-action="toggle-settings">Настройки</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="clear-chat">Очистить</button>
+          </div>
+        </div>
+
+        <div id="chat-settings" class="chat-settings">
+          <h3 style="margin: 0 0 6px; font-size: 17px;">Подключение ИИ-ассистента</h3>
+          <p class="muted small" style="margin: 0 0 12px;">
+            По умолчанию чат обращается к серверной функции Vercel. Если сервер ещё не настроен или недоступен, чат автоматически отвечает через запасной движок.
+          </p>
+
+          <div class="settings-grid">
+            <div class="field-group">
+              <label class="field-label" for="ai-mode">Режим работы</label>
+              <select id="ai-mode">
+                <option value="vercel">Vercel Server (/api/ai-assistant)</option>
+                <option value="custom">Свой OpenAI-совместимый API</option>
+                <option value="gemini">Gemini API (напрямую из браузера)</option>
+                <option value="local">Локальный помощник по каталогу</option>
+              </select>
+            </div>
+
+            <div class="field-group" id="wrap-vercel-path">
+              <label class="field-label" for="vercel-path">Путь Vercel API</label>
+              <input id="vercel-path" type="text" value="/api/ai-assistant" />
+            </div>
+
+            <div class="field-group hidden" id="wrap-custom-url">
+              <label class="field-label" for="custom-url">Base URL (Ollama, LM Studio, OpenRouter...)</label>
+              <input id="custom-url" type="text" placeholder="http://localhost:11434/v1" />
+            </div>
+
+            <div class="field-group hidden" id="wrap-custom-key">
+              <label class="field-label" for="custom-key">API-ключ (опционально для локальных моделей)</label>
+              <input id="custom-key" type="password" placeholder="sk-..." />
+            </div>
+
+            <div class="field-group hidden" id="wrap-custom-model">
+              <label class="field-label" for="custom-model">Название модели</label>
+              <input id="custom-model" type="text" placeholder="gpt-4o-mini / llama3.1" />
+            </div>
+
+            <div class="field-group hidden" id="wrap-gemini-key">
+              <label class="field-label" for="gemini-key">Gemini API Key</label>
+              <input id="gemini-key" type="password" placeholder="AIza..." />
+            </div>
+
+            <div class="field-group hidden" id="wrap-gemini-model">
+              <label class="field-label" for="gemini-model">Модель Gemini</label>
+              <input id="gemini-model" type="text" value="gemini-2.5-flash" />
+            </div>
+          </div>
+
+          <div class="flex-row mt-3">
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-ai-settings">Сохранить настройки</button>
+            <button type="button" class="btn btn-lime btn-sm" data-action="test-vercel">Проверить Vercel API</button>
+            <span class="small muted" id="vercel-test-status"></span>
+          </div>
+
+          <details class="mt-3">
+            <summary style="cursor: pointer; font-weight: 700; font-size: 14px; color: var(--orange);">
+              Переменные окружения и код api/ai-assistant.js
+            </summary>
+            <p class="small muted mt-2" style="margin-bottom: 6px;">
+              В настройках проекта Vercel (<code class="inline">Settings → Environment Variables</code>) добавь:
+              <code class="inline">AI_API_URL</code>, <code class="inline">AI_API_KEY</code>, <code class="inline">AI_MODEL</code>, затем сделай <code class="inline">Redeploy</code>.
+            </p>
+            <pre class="code-box" id="vercel-snippet-box"></pre>
+          </details>
+        </div>
+
+        <div class="chat-box">
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <div class="quick-prompts">
+            <button type="button" class="prompt-chip" data-prompt="Посоветуй кроссовки для бега до 800 000 сум">Бег до 800 000</button>
+            <button type="button" class="prompt-chip" data-prompt="Что лучше для зала и тренировок?">Для зала</button>
+            <button type="button" class="prompt-chip" data-prompt="Сравни Бренд A Лёгкий старт и Бренд C Универсал">Сравнить модели</button>
+            <button type="button" class="prompt-chip" data-prompt="Какие размеры есть в наличии?">Наличие размеров</button>
+            <button type="button" class="prompt-chip" data-prompt="Как правильно ухаживать за беговыми кроссовками?">Уход за обувью</button>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" class="chat-input" rows="1" placeholder="Задай вопрос Toyami AI..."></textarea>
+            <button type="submit" class="btn btn-primary btn-sm" id="chat-send-btn" style="height: 46px; padding: 0 20px;">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="fab-ai" id="fab-ai" data-nav="chat" aria-label="Открыть ИИ-чат">
+    <span>AI</span>
+    <span>Чат</span>
+  </button>
+
+  <!-- Модалка товара и заказа -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="Закрыть">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer>Toyami Run · Твоя пара. Твой темп.</footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe storage fallback so clicks never break in sandboxed environments
+      var memoryStore = {};
+      var safeStorage = {
+        get: function (key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+          }
+        },
+        set: function (key, val) {
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (e) {
+            memoryStore[key] = String(val);
+          }
+        },
+        remove: function (key) {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            delete memoryStore[key];
+          }
+        }
+      };
+
+      var STORE_KEYS = {
+        catalog: 'toyami_run_catalog_v2',
+        orders: 'toyami_run_orders_v2',
+        chat: 'toyami_run_chat_v2',
+        ai: 'toyami_run_ai_settings_v2'
+      };
+
+      var DEFAULT_CATALOG = [
+        {
+          id: 'a-light',
+          name: 'Бренд A Лёгкий старт',
+          brand: 'Бренд A',
+          category: 'Бег',
+          price: 800000,
+          stock: { 40: 2, 41: 3, 42: 4, 43: 3, 44: 2 },
+          visible: true,
+          style: 'white-orange',
+          desc: 'Дышащий верх и мягкий перекат для ежедневных пробежек по асфальту и парковым дорожкам.'
+        },
+        {
+          id: 'a-tempo',
+          name: 'Бренд A Темп 2',
+          brand: 'Бренд A',
+          category: 'Бег',
+          price: 820000,
+          stock: { 41: 2, 42: 3, 43: 2, 44: 0 },
+          visible: true,
+          style: 'orange-dark',
+          desc: 'Упругая амортизация и плотная фиксация стопы для темповых работ и интервалов.'
+        },
+        {
+          id: 'b-start',
+          name: 'Бренд B Старт Плюс',
+          brand: 'Бренд B',
+          category: 'Тренировки',
+          price: 780000,
+          stock: { 39: 1, 40: 3, 41: 4, 42: 4, 43: 2 },
+          visible: true,
+          style: 'navy-lime',
+          desc: 'Стабильная широкая платформа для функционального тренинга, фитнеса и кардио.'
+        },
+        {
+          id: 'b-gym',
+          name: 'Бренд B Зал Про',
+          brand: 'Бренд B',
+          category: 'Тренировки',
+          price: 800000,
+          stock: { 40: 2, 41: 2, 42: 3, 43: 1, 44: 2 },
+          visible: true,
+          style: 'navy-orange',
+          desc: 'Цепкая подошва и износостойкая сетка для силовых упражнений и работы в зале.'
+        },
+        {
+          id: 'c-city',
+          name: 'Бренд C Город-Бег',
+          brand: 'Бренд C',
+          category: 'Бег',
+          price: 790000,
+          stock: { 38: 2, 39: 2, 40: 3, 41: 3, 42: 2 },
+          visible: true,
+          style: 'orange-teal',
+          desc: 'Лёгкая пара на каждый день: мягкая пятка и вентиляция для городских маршрутов.'
+        },
+        {
+          id: 'c-uni',
+          name: 'Бренд C Универсал',
+          brand: 'Бренд C',
+          category: 'Бег',
+          price: 810000,
+          stock: { 41: 2, 42: 3, 43: 3, 44: 2, 45: 1 },
+          visible: true,
+          style: 'white-lime',
+          desc: 'Сбалансированная модель, которая подходит и для спокойных пробежек, и для спортзала.'
+        }
+      ];
+
+      var DEFAULT_AI = {
+        mode: 'vercel',
+        vercelPath: '/api/ai-assistant',
+        customUrl: '',
+        customKey: '',
+        customModel: 'gpt-4o-mini',
+        geminiKey: '',
+        geminiModel: 'gemini-2.5-flash'
+      };
+
+      var VERCEL_SNIPPET_LINES = [
+        'module.exports = async function handler(req, res) {',
+        '  const endpoint = process.env.AI_API_URL;',
+        '  const apiKey = process.env.AI_API_KEY;',
+        '  const model = process.env.AI_MODEL || "gpt-4o-mini";',
+        '  if (req.method === "GET") {',
+        '    return res.status(200).json({ ok: true, configured: Boolean(endpoint && apiKey), model });',
+        '  }',
+        '  if (!endpoint || !apiKey) {',
+        '    return res.status(503).json({ error: "Set AI_API_URL and AI_API_KEY in Vercel" });',
+        '  }',
+        '  const url = endpoint.replace(/\\/+$/, "").endsWith("/chat/completions")',
+        '    ? endpoint : endpoint.replace(/\\/+$/, "") + "/chat/completions";',
+        '  const r = await fetch(url, {',
+        '    method: "POST",',
+        '    headers: { "Content-Type": "application/json", Authorization: "Bearer " + apiKey },',
+        '    body: JSON.stringify({ model, messages: req.body.messages })',
+        '  });',
+        '  const data = await r.json();',
+        '  return res.status(r.ok ? 200 : 502).json({ reply: data.choices?.[0]?.message?.content || "" });',
+        '};'
+      ];
+
+      var PALETTES = {
+        'white-orange': { upper: '#f4f6fb', collar: '#dce3f0', sole: '#ff4e00', mid: '#ffffff', stripe: '#ff4e00', lace: '#1e2b45', heel: '#ff4e00' },
+        'orange-dark':  { upper: '#ff4e00', collar: '#141d30', sole: '#0f1727', mid: '#ff6a26', stripe: '#141d30', lace: '#0e1626', heel: '#141d30' },
+        'navy-lime':    { upper: '#18243b', collar: '#243554', sole: '#d5f52b', mid: '#202f4d', stripe: '#d5f52b', lace: '#d5f52b', heel: '#d5f52b' },
+        'navy-orange':  { upper: '#1a2742', collar: '#2b3f66', sole: '#ff4e00', mid: '#dce4f4', stripe: '#ff4e00', lace: '#f3f6ff', heel: '#ff4e00' },
+        'orange-teal':  { upper: '#202a40', collar: '#314266', sole: '#ff4e00', mid: '#d5f52b', stripe: '#ff6a2b', lace: '#f4f7ff', heel: '#ff4e00' },
+        'white-lime':   { upper: '#f2f5fb', collar: '#17233a', sole: '#d5f52b', mid: '#0d1525', stripe: '#141d30', lace: '#141d30', heel: '#d5f52b' }
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          var raw = safeStorage.get(key);
+          if (!raw) return JSON.parse(JSON.stringify(fallback));
+          return JSON.parse(raw);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      var state = {
+        view: 'home',
+        ownerTab: 'catalog',
+        catalog: loadJSON(STORE_KEYS.catalog, DEFAULT_CATALOG),
+        orders: loadJSON(STORE_KEYS.orders, []),
+        chat: loadJSON(STORE_KEYS.chat, []),
+        ai: Object.assign({}, DEFAULT_AI, loadJSON(STORE_KEYS.ai, DEFAULT_AI)),
+        quiz: { step: 0, activity: '', size: null, budget: null },
+        filters: { brand: 'all', maxPrice: '', category: 'all' },
+        sending: false,
+        activeModeLabel: 'Vercel API',
+        activeModeClass: 'warn'
+      };
+
+      if (!Array.isArray(state.chat) || state.chat.length === 0) {
+        state.chat = [
+          {
+            role: 'assistant',
+            text: 'Салам! Я **Toyami AI** — помогу подобрать кроссовки под бег или зал, сравнить модели, проверить размеры в наличии и ответить на любые вопросы. С чего начнём?',
+            time: nowTime(),
+            mentions: ['a-light', 'b-start']
+          }
+        ];
+      }
+
+      function nowTime() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatPrice(num) {
+        return Number(num || 0).toLocaleString('ru-RU') + ' сум';
+      }
+
+      function availableSizes(stock) {
+        if (!stock || typeof stock !== 'object') return [];
+        return Object.keys(stock)
+          .map(Number)
+          .filter(function (s) { return !isNaN(s) && Number(stock[s]) > 0; })
+          .sort(function (a, b) { return a - b; });
+      }
+
+      function stockToText(stock) {
+        if (!stock || typeof stock !== 'object') return '';
+        return Object.keys(stock)
+          .map(Number)
+          .filter(function (s) { return !isNaN(s); })
+          .sort(function (a, b) { return a - b; })
+          .map(function (s) { return s + ':' + Number(stock[s] || 0); })
+          .join(', ');
+      }
+
+      function parseStockText(str) {
+        var out = {};
+        String(str || '').split(/[,;\n]+/).forEach(function (part) {
+          var m = part.trim().match(/^(\d{2})\s*[:=\-]\s*(\d+)$/);
+          if (m) out[Number(m[1])] = Number(m[2]);
+        });
+        return out;
+      }
+
+      function shoeSVG(styleKey) {
+        var p = PALETTES[styleKey] || PALETTES['white-orange'];
+        return (
+          '<svg class="shoe-svg" viewBox="0 0 260 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<ellipse cx="132" cy="112" rx="102" ry="9" fill="rgba(0,0,0,0.34)"/>' +
+            '<path d="M36 92 C36 62, 50 40, 74 36 C90 34, 108 56, 130 62 C156 70, 200 72, 224 84 C230 88, 230 96, 220 100 L42 100 C37 99, 36 95, 36 92 Z" fill="' + p.upper + '"/>' +
+            '<path d="M40 72 C46 50, 62 39, 75 37 C84 36, 94 46, 104 54 C84 64, 62 69, 40 72 Z" fill="' + p.collar + '" opacity="0.72"/>' +
+            '<path d="M34 96 C66 102, 166 102, 228 96 C232 95, 231 104, 222 106 C170 112, 72 112, 40 105 C33 103, 32 97, 34 96 Z" fill="' + p.sole + '"/>' +
+            '<path d="M36 90 C78 96, 166 96, 226 89 L226 96 C168 102, 76 102, 36 96 Z" fill="' + p.mid + '" opacity="0.92"/>' +
+            '<path d="M62 84 C98 79, 138 74, 174 82 C178 83, 176 89, 168 88 C134 81, 98 86, 62 90 Z" fill="' + p.stripe + '"/>' +
+            '<path d="M39 74 C44 63, 52 58, 60 60 L54 88 L37 88 Z" fill="' + p.heel + '" opacity="0.95"/>' +
+            '<path d="M116 55 L130 49 M129 60 L142 54 M142 65 L154 60" stroke="' + p.lace + '" stroke-width="3.5" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+
+      function renderCard(item, opts) {
+        opts = opts || {};
+        var sizes = availableSizes(item.stock);
+        var badgeCls = item.category === 'Тренировки' ? 'badge' : 'badge';
+        return (
+          '<article class="shoe-card" data-tilt-card="1">' +
+            '<div class="shoe-stage">' + shoeSVG(item.style) + '</div>' +
+            '<span class="' + badgeCls + '">' + esc(item.category) + '</span>' +
+            '<h3 class="shoe-name">' + esc(item.name) + '</h3>' +
+            '<div class="shoe-price">' + esc(formatPrice(item.price)) + '</div>' +
+            '<div class="shoe-sizes">Размеры: ' + (sizes.length ? sizes.join(', ') : 'нет в наличии') + '</div>' +
+            '<div class="shoe-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-open-product="' + esc(item.id) + '">Подробнее</button>' +
+              (opts.showAskAI
+                ? '<button type="button" class="btn btn-outline btn-sm" data-ask-ai="' + esc('Расскажи подробнее про ' + item.name + ' и с чем её лучше сочетать') + '">Спросить ИИ</button>'
+                : '') +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      function spawnSparks(x, y) {
+        var colors = ['#ff4e00', '#d5f52b', '#ff8c42', '#ffffff'];
+        for (var i = 0; i < 6; i++) {
+          var s = document.createElement('span');
+          s.className = 'fx-spark';
+          var angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.6;
+          var dist = 22 + Math.random() * 28;
+          s.style.left = x + 'px';
+          s.style.top = y + 'px';
+          s.style.background = colors[i % colors.length];
+          s.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(s);
+          setTimeout((function (node) { return function () { node.remove(); }; })(s), 600);
+        }
+      }
+
+      function spawnConfetti() {
+        var colors = ['#ff4e00', '#d5f52b', '#38e58d', '#ff8c42', '#f3f6ff'];
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight * 0.34;
+        for (var i = 0; i < 34; i++) {
+          var c = document.createElement('span');
+          c.className = 'confetti-piece';
+          c.style.left = cx + 'px';
+          c.style.top = cy + 'px';
+          c.style.background = colors[i % colors.length];
+          c.style.setProperty('--dx', (Math.random() - 0.5) * 320 + 'px');
+          c.style.setProperty('--dy', (Math.random() * 260 + 80) + 'px');
+          c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+          document.body.appendChild(c);
+          setTimeout((function (node) { return function () { node.remove(); }; })(c), 1300);
+        }
+      }
+
+      function animateNumber(el, target, prefix, suffix) {
+        if (!el) return;
+        var start = 0;
+        var dur = 700;
+        var t0 = performance.now();
+        function tick(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          var val = Math.round(start + (target - start) * eased);
+          el.textContent = (prefix || '') + val.toLocaleString('ru-RU') + (suffix || '');
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function saveCatalog() {
+        safeStorage.set(STORE_KEYS.catalog, JSON.stringify(state.catalog));
+      }
+
+      function saveOrders() {
+        safeStorage.set(STORE_KEYS.orders, JSON.stringify(state.orders));
+      }
+
+      function saveChat() {
+        safeStorage.set(STORE_KEYS.chat, JSON.stringify(state.chat.slice(-60)));
+      }
+
+      function saveAi() {
+        safeStorage.set(STORE_KEYS.ai, JSON.stringify(state.ai));
+      }
+
+      function switchView(viewName) {
+        state.view = viewName;
+        var views = document.querySelectorAll('.view');
+        for (var i = 0; i < views.length; i++) {
+          views[i].classList.toggle('active', views[i].id === 'view-' + viewName);
+        }
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var j = 0; j < navBtns.length; j++) {
+          navBtns[j].classList.toggle('active', navBtns[j].getAttribute('data-nav') === viewName);
+        }
+        var fab = document.getElementById('fab-ai');
+        if (fab) fab.classList.toggle('hidden', viewName === 'chat');
+
+        if (viewName === 'home') renderHome();
+        if (viewName === 'catalog') renderCatalog();
+        if (viewName === 'quiz') renderQuiz();
+        if (viewName === 'owner') renderOwner();
+        if (viewName === 'chat') {
+          renderChat();
+          syncSettingsUI();
+          scrollChatBottom();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        observeReveals();
+      }
+
+      function renderHome() {
+        var visible = state.catalog.filter(function (i) { return i.visible !== false; });
+        var minPrice = visible.length
+          ? Math.min.apply(null, visible.map(function (i) { return Number(i.price) || 0; }))
+          : 0;
+        animateNumber(document.getElementById('stat-count'), visible.length, '', '');
+        animateNumber(document.getElementById('stat-min-price'), minPrice, 'от ', ' сум');
+
+        var grid = document.getElementById('home-featured');
+        if (grid) {
+          grid.innerHTML = visible.slice(0, 3).map(function (item) {
+            return renderCard(item);
+          }).join('');
+        }
+      }
+
+      function populateBrandFilter() {
+        var sel = document.getElementById('filter-brand');
+        if (!sel) return;
+        var current = state.filters.brand || 'all';
+        var brands = [];
+        state.catalog.forEach(function (i) {
+          if (i.visible !== false && brands.indexOf(i.brand) === -1) brands.push(i.brand);
+        });
+        sel.innerHTML = '<option value="all">Все</option>' + brands.map(function (b) {
+          return '<option value="' + esc(b) + '"' + (b === current ? ' selected' : '') + '>' + esc(b) + '</option>';
+        }).join('');
+      }
+
+      function renderCatalog() {
+        populateBrandFilter();
+        var list = state.catalog.filter(function (item) {
+          if (item.visible === false) return false;
+          if (state.filters.brand !== 'all' && item.brand !== state.filters.brand) return false;
+          if (state.filters.category !== 'all' && item.category !== state.filters.category) return false;
+          if (state.filters.maxPrice && Number(item.price) > Number(state.filters.maxPrice)) return false;
+          return true;
+        });
+
+        var counter = document.getElementById('catalog-counter');
+        if (counter) counter.textContent = list.length + ' мод.';
+
+        var grid = document.getElementById('catalog-grid');
+        if (!grid) return;
+        if (!list.length) {
+          grid.innerHTML = '<div class="panel-box" style="grid-column: 1 / -1; text-align: center;">' +
+            '<p style="margin: 0 0 12px;">По этим фильтрам пока ничего не нашлось.</p>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-action="reset-filters">Сбросить фильтры</button></div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (i) { return renderCard(i, { showAskAI: true }); }).join('');
+      }
+
+      function renderQuiz() {
+        var q = state.quiz;
+        var title = document.getElementById('quiz-title');
+        var bar = document.getElementById('quiz-progress');
+        var body = document.getElementById('quiz-body');
+        if (!title || !bar || !body) return;
+
+        if (q.step === 0) {
+          title.textContent = 'Подбор: что будешь делать?';
+          bar.style.width = '33%';
+          body.innerHTML =
+            '<div class="quiz-options">' +
+              ['Бегать', 'Тренироваться', 'И то и другое'].map(function (opt) {
+                return '<button type="button" class="quiz-option' + (q.activity === opt ? ' selected' : '') + '" data-quiz-activity="' + esc(opt) + '">' +
+                  '<span>' + esc(opt) + '</span><span>→</span></button>';
+              }).join('') +
+            '</div>';
+        } else if (q.step === 1) {
+          title.textContent = 'Подбор: какой у тебя размер?';
+          bar.style.width = '66%';
+          body.innerHTML =
+            '<div class="size-chips">' +
+              [38, 39, 40, 41, 42, 43, 44, 45].map(function (sz) {
+                return '<button type="button" class="chip-btn' + (q.size === sz ? ' selected' : '') + '" data-quiz-size="' + sz + '">' + sz + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div class="flex-row">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-quiz-back="1">← Назад</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-quiz-size="0">Не важно</button>' +
+            '</div>';
+        } else if (q.step === 2) {
+          title.textContent = 'Подбор: какой бюджет?';
+          bar.style.width = '100%';
+          body.innerHTML =
+            '<div class="quiz-options">' +
+              [
+                { label: 'До 790 000 сум', val: 790000 },
+                { label: 'До 810 000 сум', val: 810000 },
+                { label: 'Любой бюджет', val: 9999999 }
+              ].map(function (b) {
+                return '<button type="button" class="quiz-option" data-quiz-budget="' + b.val + '"><span>' + esc(b.label) + '</span><span>→</span></button>';
+              }).join('') +
+            '</div>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-quiz-back="1">← Назад</button>';
+        } else {
+          title.textContent = 'Твоя персональная подборка';
+          bar.style.width = '100%';
+          var matches = state.catalog.filter(function (item) {
+            if (item.visible === false) return false;
+            if (q.activity === 'Бегать' && item.category !== 'Бег') return false;
+            if (q.activity === 'Тренироваться' && item.category !== 'Тренировки') return false;
+            if (q.size && Number(item.stock[q.size] || 0) <= 0) return false;
+            if (q.budget && Number(item.price) > q.budget) return false;
+            return true;
+          });
+          var summary = 'Нагрузка: ' + (q.activity || 'любая') +
+            ', размер: ' + (q.size || 'любой') +
+            ', бюджет: ' + (q.budget && q.budget < 9000000 ? 'до ' + formatPrice(q.budget) : 'любой');
+
+          body.innerHTML =
+            '<p class="muted mb-2">' + esc(summary) + '</p>' +
+            (matches.length
+              ? '<div class="cards-grid" style="margin-bottom: 18px;">' + matches.map(function (m) { return renderCard(m); }).join('') + '</div>'
+              : '<div class="panel-box mb-2">Точного совпадения по всем фильтрам нет — попробуй изменить размер или спроси Toyami AI.</div>') +
+            '<div class="flex-row">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-ask-ai="' + esc('Я прошёл подбор: ' + summary + '. Помоги выбрать лучшую пару и расскажи про плюсы.') + '">Обсудить с ИИ</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-quiz-restart="1">Пройти заново</button>' +
+            '</div>';
+        }
+      }
+
+      function renderOwner() {
+        var ordersBtn = document.getElementById('owner-orders-btn');
+        if (ordersBtn) ordersBtn.textContent = 'Заказы (' + state.orders.length + ')';
+
+        var catPane = document.getElementById('owner-catalog-pane');
+        var ordPane = document.getElementById('owner-orders-pane');
+        var tabBtns = document.querySelectorAll('[data-owner-tab]');
+        for (var i = 0; i < tabBtns.length; i++) {
+          var isAct = tabBtns[i].getAttribute('data-owner-tab') === state.ownerTab;
+          tabBtns[i].className = 'btn btn-sm ' + (isAct ? 'btn-primary' : 'btn-outline');
+        }
+        if (catPane) catPane.classList.toggle('hidden', state.ownerTab !== 'catalog');
+        if (ordPane) ordPane.classList.toggle('hidden', state.ownerTab !== 'orders');
+
+        var list = document.getElementById('owner-list');
+        if (list) {
+          list.innerHTML = state.catalog.map(function (item) {
+            return (
+              '<div class="owner-row" data-owner-id="' + esc(item.id) + '">' +
+                '<div><div class="owner-title">' + esc(item.name) + '</div><div class="small muted">' + esc(item.category) + '</div></div>' +
+                '<input type="number" class="own-price" value="' + esc(item.price) + '" min="0" step="10000" aria-label="Цена" />' +
+                '<input type="text" class="own-stock" value="' + esc(stockToText(item.stock)) + '" aria-label="Остатки" />' +
+                '<label class="check-label"><input type="checkbox" class="own-visible"' + (item.visible !== false ? ' checked' : '') + ' /> в каталоге</label>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-save-owner="' + esc(item.id) + '">Сохранить</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        var ordList = document.getElementById('orders-list');
+        if (ordList) {
+          if (!state.orders.length) {
+            ordList.innerHTML = '<div class="panel-box muted">Пока нет заказов. Оформи тестовый заказ через «Подробнее» в каталоге.</div>';
+          } else {
+            ordList.innerHTML = state.orders.slice().reverse().map(function (o) {
+              return (
+                '<div class="panel-box" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;">' +
+                  '<div>' +
+                    '<div style="font-weight:800;">' + esc(o.itemName) + ' · размер ' + esc(o.size) + '</div>' +
+                    '<div class="small muted">' + esc(o.customer) + ' · ' + esc(o.phone) + ' · ' + esc(o.createdAt) + '</div>' +
+                    '<div class="small" style="color:var(--orange);font-weight:800;">' + esc(formatPrice(o.price)) + '</div>' +
+                  '</div>' +
+                  '<div class="flex-row">' +
+                    '<span class="badge">' + esc(o.status) + '</span>' +
+                    (o.status !== 'Выдан'
+                      ? '<button type="button" class="btn btn-outline btn-sm" data-order-done="' + esc(o.id) + '">Отметить выдан</button>'
+                      : '') +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+      }
+
+      function openProductModal(id) {
+        var item = state.catalog.find(function (x) { return x.id === id; });
+        if (!item) return;
+        var sizes = availableSizes(item.stock);
+        var defaultSize = sizes[0] || '';
+        var html =
+          '<div class="shoe-stage" style="height:170px;margin-bottom:16px;">' + shoeSVG(item.style) + '</div>' +
+          '<span class="badge">' + esc(item.category) + '</span>' +
+          '<h3 id="modal-title" style="margin:8px 0 4px;font-size:24px;font-weight:900;">' + esc(item.name) + '</h3>' +
+          '<div style="font-size:22px;font-weight:900;color:var(--orange);margin-bottom:8px;">' + esc(formatPrice(item.price)) + '</div>' +
+          '<p class="muted" style="margin:0 0 14px;font-size:14.5px;">' + esc(item.desc || 'Удобная пара для регулярных тренировок и бега.') + '</p>' +
+          (sizes.length
+            ? '<form id="order-form" data-product-id="' + esc(item.id) + '">' +
+                '<div class="field-group mb-2"><label class="field-label" for="ord-size">Размер</label>' +
+                '<select id="ord-size" required>' +
+                  sizes.map(function (sz) {
+                    return '<option value="' + sz + '"' + (sz === defaultSize ? ' selected' : '') + '>' + sz + ' (в наличии: ' + item.stock[sz] + ' шт.)</option>';
+                  }).join('') +
+                '</select></div>' +
+                '<div class="field-group mb-2"><label class="field-label" for="ord-name">Имя</label>' +
+                '<input id="ord-name" type="text" placeholder="Как к тебе обращаться" required /></div>' +
+                '<div class="field-group mb-2"><label class="field-label" for="ord-phone">Телефон / Telegram</label>' +
+                '<input id="ord-phone" type="text" placeholder="+998 ..." required /></div>' +
+                '<p class="small muted" style="margin:4px 0 14px;">Оплата при получении. Доставка и примерка по Ташкенту.</p>' +
+                '<div class="flex-row">' +
+                  '<button type="submit" class="btn btn-primary" style="flex:1;">Оформить заказ</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-ask-ai="' + esc('Подойдёт ли мне модель ' + item.name + '?') + '">Спросить ИИ</button>' +
+                '</div>' +
+              '</form>'
+            : '<div class="panel-box muted">Сейчас нет доступных размеров в наличии.</div>');
+
+        document.getElementById('modal-content').innerHTML = html;
+        document.getElementById('product-modal').classList.add('open');
+      }
+
+      function closeModal() {
+        var m = document.getElementById('product-modal');
+        if (m) m.classList.remove('open');
+      }
+
+      function renderMarkdown(text) {
+        var safe = esc(text);
+        safe = safe.replace(/`([^`]+)`/g, '<code class="inline">$1</code>');
+        safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        safe = safe.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+        safe = safe.replace(/\n/g, '<br>');
+        return safe;
+      }
+
+      function findMentionedItems(text) {
+        var low = String(text || '').toLowerCase();
+        return state.catalog
+          .filter(function (i) {
+            return i.visible !== false && low.indexOf(i.name.toLowerCase()) !== -1;
+          })
+          .map(function (i) { return i.id; })
+          .slice(0, 3);
+      }
+
+      function updateModeBadge(label, cls) {
+        state.activeModeLabel = label;
+        state.activeModeClass = cls || 'local';
+        var pill = document.getElementById('ai-mode-badge');
+        var lbl = document.getElementById('ai-mode-label');
+        if (pill) pill.className = 'status-pill ' + state.activeModeClass;
+        if (lbl) lbl.textContent = label;
+      }
+
+      function renderChat() {
+        var box = document.getElementById('chat-messages');
+        if (!box) return;
+        box.innerHTML = state.chat.map(function (m, idx) {
+          var isUser = m.role === 'user';
+          var cardsHTML = '';
+          if (!isUser && Array.isArray(m.mentions) && m.mentions.length) {
+            var found = m.mentions
+              .map(function (id) { return state.catalog.find(function (c) { return c.id === id; }); })
+              .filter(Boolean);
+            if (found.length) {
+              cardsHTML = '<div class="mini-cards">' + found.map(function (item) {
+                return (
+                  '<div class="mini-card">' +
+                    '<div style="font-weight:800;font-size:13.5px;">' + esc(item.name) + '</div>' +
+                    '<div style="color:var(--orange);font-weight:800;font-size:13px;">' + esc(formatPrice(item.price)) + '</div>' +
+                    '<div class="small muted">' + esc(item.category) + '</div>' +
+                    '<button type="button" class="btn btn-primary btn-sm mt-2" style="padding:6px 10px;font-size:12px;" data-open-product="' + esc(item.id) + '">Подробнее</button>' +
+                  '</div>'
+                );
+              }).join('') + '</div>';
+            }
+          }
+          return (
+            '<div class="msg ' + (isUser ? 'msg-user' : 'msg-bot') + '">' +
+              '<div>' + renderMarkdown(m.text) + '</div>' +
+              cardsHTML +
+              '<div class="msg-meta">' +
+                '<span>' + esc(m.time || '') + (m.source ? ' · ' + esc(m.source) : '') + '</span>' +
+                (!isUser ? '<button type="button" class="copy-btn" data-copy-msg="' + idx + '">Копировать</button>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function scrollChatBottom() {
+        var box = document.getElementById('chat-messages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+
+      function syncSettingsUI() {
+        var mode = state.ai.mode || 'vercel';
+        var sel = document.getElementById('ai-mode');
+        if (sel) sel.value = mode;
+        document.getElementById('vercel-path').value = state.ai.vercelPath || '/api/ai-assistant';
+        document.getElementById('custom-url').value = state.ai.customUrl || '';
+        document.getElementById('custom-key').value = state.ai.customKey || '';
+        document.getElementById('custom-model').value = state.ai.customModel || 'gpt-4o-mini';
+        document.getElementById('gemini-key').value = state.ai.geminiKey || '';
+        document.getElementById('gemini-model').value = state.ai.geminiModel || 'gemini-2.5-flash';
+
+        document.getElementById('wrap-vercel-path').classList.toggle('hidden', mode !== 'vercel');
+        document.getElementById('wrap-custom-url').classList.toggle('hidden', mode !== 'custom');
+        document.getElementById('wrap-custom-key').classList.toggle('hidden', mode !== 'custom');
+        document.getElementById('wrap-custom-model').classList.toggle('hidden', mode !== 'custom');
+        document.getElementById('wrap-gemini-key').classList.toggle('hidden', mode !== 'gemini');
+        document.getElementById('wrap-gemini-model').classList.toggle('hidden', mode !== 'gemini');
+
+        var sn = document.getElementById('vercel-snippet-box');
+        if (sn) sn.textContent = VERCEL_SNIPPET_LINES.join('\n');
+
+        var map = {
+          vercel: ['Vercel API', 'warn'],
+          custom: ['Свой API', 'ok'],
+          gemini: ['Gemini API', 'ok'],
+          local: ['Локальный режим', 'local']
+        };
+        var pair = map[mode] || map.local;
+        updateModeBadge(pair[0], pair[1]);
+      }
+
+      function smartLocalReply(userText) {
+        var q = String(userText || '').toLowerCase();
+        var visible = state.catalog.filter(function (i) { return i.visible !== false; });
+        var priceMatch = q.match(/(\d{3})\s*(\d{3})/);
+        var maxBudget = priceMatch ? Number(priceMatch[1] + priceMatch[2]) : null;
+        if (!maxBudget && /780/.test(q)) maxBudget = 780000;
+        if (!maxBudget && /790/.test(q)) maxBudget = 790000;
+        if (!maxBudget && /800/.test(q)) maxBudget = 800000;
+
+        if (/привет|салам|hello|hi|здравств/.test(q)) {
+          return {
+            text: 'Салам! Рад помочь в **Toyami Run**. Могу подобрать пару для бега или зала, сравнить цены, подсказать наличие размеров или объяснить уход за кроссовками.',
+            mentions: ['a-light', 'b-start']
+          };
+        }
+
+        if (/уход|стира|мыть|сушить|чист/.test(q)) {
+          return {
+            text: '**Как ухаживать за беговыми кроссовками:**\n• Чисти верх мягкой щёткой и прохладной водой с мылом.\n• Не суши на батарее — достань стельки и набей бумагой при комнатной температуре.\n• Не используй отжим в стиральной машине, чтобы сохранить амортизацию подошвы.',
+            mentions: []
+          };
+        }
+
+        if (/достав|оплат|обмен|возврат|примерк|ташкент/.test(q)) {
+          return {
+            text: 'В **Toyami Run** доставка и примерка по Ташкенту, **оплата при получении**. Если размер не подошёл — можно легко поменять пару. Выбери модель в каталоге и нажми «Подробнее», чтобы оставить заявку.',
+            mentions: []
+          };
+        }
+
+        if (/размер|налич|остат/.test(q) && !/до\s+\d/.test(q)) {
+          var lines = visible.map(function (i) {
+            var s = availableSizes(i.stock);
+            return '• **' + i.name + '** (' + formatPrice(i.price) + ') — размеры: ' + (s.length ? s.join(', ') : 'нет в наличии');
+          });
+          return { text: '**Актуальное наличие:**\n' + lines.join('\n'), mentions: visible.slice(0, 2).map(function (i) { return i.id; }) };
+        }
+
+        if (/сравн/.test(q)) {
+          var mentioned = findMentionedItems(q);
+          if (mentioned.length >= 2) {
+            var mItems = mentioned.map(function (id) { return state.catalog.find(function (c) { return c.id === id; }); });
+            return {
+              text: '**Сравнение моделей:**\n' + mItems.map(function (i) {
+                return '• **' + i.name + '** — ' + i.category + ', **' + formatPrice(i.price) + '**. ' + (i.desc || '');
+              }).join('\n') + '\n\nЕсли нужен упор на лёгкость и ежедневный бег — бери более доступную пару с сеткой; если нужна универсальность — модель категории «Универсал».',
+              mentions: mentioned
+            };
+          }
+        }
+
+        if (/зал|тренир|фитнес|силов|присед/.test(q)) {
+          var gym = visible.filter(function (i) { return i.category === 'Тренировки'; });
+          if (maxBudget) gym = gym.filter(function (i) { return Number(i.price) <= maxBudget; });
+          if (!gym.length) gym = visible.filter(function (i) { return i.category === 'Тренировки'; });
+          return {
+            text: '**Для зала и тренировок советую:**\n' + gym.map(function (i) {
+              return '• **' + i.name + '** — ' + formatPrice(i.price) + '. ' + (i.desc || '');
+            }).join('\n'),
+            mentions: gym.map(function (i) { return i.id; })
+          };
+        }
+
+        if (/бег|марафон|пробеж|асфальт|темп|бюджет|посоветуй|подбер|до\s+\d/.test(q)) {
+          var run = visible.slice();
+          if (/бег|пробеж|асфальт|темп/.test(q)) {
+            run = run.filter(function (i) { return i.category === 'Бег'; });
+          }
+          if (maxBudget) {
+            run = run.filter(function (i) { return Number(i.price) <= maxBudget; });
+          }
+          if (!run.length) {
+            return {
+              text: 'В бюджет до **' + formatPrice(maxBudget) + '** сейчас нет пары. Самая доступная модель в каталоге — **Бренд B Старт Плюс** (' + formatPrice(780000) + ') и **Бренд C Город-Бег** (' + formatPrice(790000) + ').',
+              mentions: ['b-start', 'c-city']
+            };
+          }
+          return {
+            text: '**Подходящие модели:**\n' + run.slice(0, 3).map(function (i) {
+              return '• **' + i.name + '** — ' + formatPrice(i.price) + ' (размеры: ' + availableSizes(i.stock).join(', ') + '). ' + (i.desc || '');
+            }).join('\n'),
+            mentions: run.slice(0, 3).map(function (i) { return i.id; })
+          };
+        }
+
+        return {
+          text: 'Сейчас работает локальный консультант по каталогу **Toyami Run** (чтобы отвечать на любые общие темы, подключи `AI_API_URL` и `AI_API_KEY` в Vercel или введи свой API-ключ в настройках чата).\n\nА по кроссовкам могу сразу подсказать наличие, цены и сравнить модели: сейчас в каталоге ' + visible.length + ' пар от **780 000 сум**.',
+          mentions: visible.slice(0, 2).map(function (i) { return i.id; })
+        };
+      }
+
+      async function callVercelEndpoint(history) {
+        var path = (state.ai.vercelPath || '/api/ai-assistant').trim();
+        var res = await fetch(path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: history.map(function (m) { return { role: m.role, content: m.text }; }),
+            catalog: state.catalog
+          })
+        });
+        var data = await res.json().catch(function () { return null; });
+        if (!res.ok || !data || !data.reply) {
+          var errText = (data && data.error) ? data.error : 'HTTP ' + res.status;
+          throw new Error(errText);
+        }
+        return { text: data.reply, source: 'Vercel · ' + (data.model || 'AI') };
+      }
+
+      async function callCustomOpenAI(history) {
+        var base = (state.ai.customUrl || '').trim().replace(/\/+$/, '');
+        if (!base) throw new Error('Не указан Base URL');
+        var url = base.endsWith('/chat/completions')
+          ? base
+          : (base.endsWith('/v1') ? base + '/chat/completions' : base + '/v1/chat/completions');
+        var headers = { 'Content-Type': 'application/json' };
+        if (state.ai.customKey) headers.Authorization = 'Bearer ' + state.ai.customKey.trim();
+        var sys = 'Ты Toyami AI — консультант магазина кроссовок Toyami Run в Ташкенте. Каталог: ' +
+          state.catalog.filter(function (i) { return i.visible !== false; }).map(function (i) {
+            return i.name + ' (' + i.category + ', ' + formatPrice(i.price) + ')';
+          }).join('; ') + '. Отвечай кратко и по делу на русском.';
+        var msgs = [{ role: 'system', content: sys }].concat(history.slice(-16).map(function (m) {
+          return { role: m.role, content: m.text };
+        }));
+        var res = await fetch(url, {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ model: state.ai.customModel || 'gpt-4o-mini', messages: msgs, temperature: 0.6 })
+        });
+        var data = await res.json().catch(function () { return null; });
+        var reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!res.ok || !reply) throw new Error((data && data.error && data.error.message) || 'HTTP ' + res.status);
+        return { text: reply, source: 'Свой API · ' + (state.ai.customModel || 'model') };
+      }
+
+      async function callGeminiAPI(history) {
+        var key = (state.ai.geminiKey || '').trim();
+        if (!key) throw new Error('Не указан Gemini API Key');
+        var model = (state.ai.geminiModel || 'gemini-2.5-flash').trim();
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+        var contents = history.slice(-12).map(function (m) {
+          return {
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.text }]
+          };
+        });
+        var res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: 'Ты Toyami AI — консультант магазина кроссовок Toyami Run в Ташкенте. Цены в сумах. Отвечай по делу на русском.' }]
+            },
+            contents: contents
+          })
+        });
+        var data = await res.json().catch(function () { return null; });
+        var text = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+          data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+          data.candidates[0].content.parts[0].text;
+        if (!res.ok || !text) throw new Error((data && data.error && data.error.message) || 'HTTP ' + res.status);
+        return { text: text, source: 'Gemini · ' + model };
+      }
+
+      async function sendChatMessage(rawText) {
+        var text = String(rawText || '').trim();
+        if (!text || state.sending) return;
+        state.sending = true;
+        var input = document.getElementById('chat-input');
+        if (input) { input.value = ''; input.style.height = 'auto'; }
+
+        state.chat.push({ role: 'user', text: text, time: nowTime() });
+        saveChat();
+        renderChat();
+
+        var box = document.getElementById('chat-messages');
+        var typingEl = document.createElement('div');
+        typingEl.className = 'msg msg-bot';
+        typingEl.id = 'typing-indicator';
+        typingEl.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+        if (box) { box.appendChild(typingEl); scrollChatBottom(); }
+
+        var answer;
+        var history = state.chat.slice(-16);
+
+        try {
+          if (state.ai.mode === 'vercel') {
+            answer = await callVercelEndpoint(history);
+            updateModeBadge('Vercel API', 'ok');
+          } else if (state.ai.mode === 'custom') {
+            answer = await callCustomOpenAI(history);
+            updateModeBadge('Свой API', 'ok');
+          } else if (state.ai.mode === 'gemini') {
+            answer = await callGeminiAPI(history);
+            updateModeBadge('Gemini API', 'ok');
+          } else {
+            await new Promise(function (r) { setTimeout(r, 320); });
+            var loc = smartLocalReply(text);
+            answer = { text: loc.text, mentions: loc.mentions, source: 'Локальный режим' };
+            updateModeBadge('Локальный режим', 'local');
+          }
+        } catch (err) {
+          var fallback = smartLocalReply(text);
+          answer = {
+            text: fallback.text + '\n\n*Запасной ответ (подключение «' + (state.ai.mode || 'api') + '» пока недоступно: ' + err.message + ').*',
+            mentions: fallback.mentions,
+            source: 'Локальный резерв'
+          };
+          updateModeBadge('Локальный резерв', 'warn');
+        }
+
+        var ti = document.getElementById('typing-indicator');
+        if (ti) ti.remove();
+
+        var mentions = answer.mentions || findMentionedItems(answer.text);
+        var msgObj = {
+          role: 'assistant',
+          text: '',
+          time: nowTime(),
+          mentions: mentions,
+          source: answer.source
+        };
+        state.chat.push(msgObj);
+        var fullText = answer.text;
+
+        // Smooth streaming typewriter rendering
+        var pos = 0;
+        var chunk = Math.max(3, Math.ceil(fullText.length / 45));
+        function typeStep() {
+          pos = Math.min(fullText.length, pos + chunk);
+          msgObj.text = fullText.slice(0, pos);
+          renderChat();
+          scrollChatBottom();
+          if (pos < fullText.length) {
+            requestAnimationFrame(typeStep);
+          } else {
+            saveChat();
+            state.sending = false;
+          }
+        }
+        typeStep();
+      }
+
+      async function testVercelApi() {
+        var statusEl = document.getElementById('vercel-test-status');
+        if (statusEl) statusEl.textContent = 'Проверяю...';
+        var path = (document.getElementById('vercel-path').value || '/api/ai-assistant').trim();
+        try {
+          var res = await fetch(path, { method: 'GET', cache: 'no-store' });
+          var data = await res.json().catch(function () { return null; });
+          if (res.ok && data && data.ok && data.configured) {
+            updateModeBadge('Vercel API', 'ok');
+            if (statusEl) statusEl.textContent = 'Подключено · модель: ' + (data.model || 'AI');
+            showToast('Vercel API подключён');
+          } else if (res.ok && data && data.ok && !data.configured) {
+            updateModeBadge('Не настроены ключи', 'warn');
+            if (statusEl) statusEl.textContent = 'Endpoint найден, добавь AI_API_URL и AI_API_KEY в Vercel';
+          } else {
+            updateModeBadge('Endpoint недоступен', 'warn');
+            if (statusEl) statusEl.textContent = 'Endpoint недоступен (HTTP ' + res.status + ')';
+          }
+        } catch (e) {
+          updateModeBadge('Endpoint недоступен', 'warn');
+          if (statusEl) statusEl.textContent = 'В предпросмотре Vercel API недоступен — заработает после публикации';
+        }
+      }
+
+      function observeReveals() {
+        var els = document.querySelectorAll('.reveal:not(.in-view)');
+        if (!('IntersectionObserver' in window)) {
+          for (var i = 0; i < els.length; i++) els[i].classList.add('in-view');
+          return;
+        }
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        for (var j = 0; j < els.length; j++) obs.observe(els[j]);
+      }
+
+      // Global delegated click handler (zero inline onclicks)
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        var rippleBtn = target.closest('.btn, .nav-btn, .quiz-option, .chip-btn, .prompt-chip');
+        if (rippleBtn) {
+          var rect = rippleBtn.getBoundingClientRect();
+          var rip = document.createElement('span');
+          rip.className = 'fx-ripple';
+          var d = Math.max(rect.width, rect.height);
+          rip.style.width = rip.style.height = d + 'px';
+          rip.style.left = (e.clientX - rect.left - d / 2) + 'px';
+          rip.style.top = (e.clientY - rect.top - d / 2) + 'px';
+          rippleBtn.appendChild(rip);
+          setTimeout(function () { rip.remove(); }, 620);
+          spawnSparks(e.clientX, e.clientY);
+        }
+
+        var navEl = target.closest('[data-nav]');
+        if (navEl) {
+          switchView(navEl.getAttribute('data-nav'));
+          return;
+        }
+
+        var prodEl = target.closest('[data-open-product]');
+        if (prodEl) {
+          openProductModal(prodEl.getAttribute('data-open-product'));
+          return;
+        }
+
+        var askEl = target.closest('[data-ask-ai]');
+        if (askEl) {
+          var promptText = askEl.getAttribute('data-ask-ai');
+          closeModal();
+          switchView('chat');
+          setTimeout(function () { sendChatMessage(promptText); }, 180);
+          return;
+        }
+
+        var chipEl = target.closest('[data-prompt]');
+        if (chipEl) {
+          sendChatMessage(chipEl.getAttribute('data-prompt'));
+          return;
+        }
+
+        var actEl = target.closest('[data-action]');
+        if (actEl) {
+          var act = actEl.getAttribute('data-action');
+          if (act === 'close-modal') closeModal();
+          if (act === 'reset-filters') {
+            state.filters = { brand: 'all', maxPrice: '', category: 'all' };
+            document.getElementById('filter-brand').value = 'all';
+            document.getElementById('filter-price').value = '';
+            document.getElementById('filter-cat').value = 'all';
+            renderCatalog();
+          }
+          if (act === 'reset-data') {
+            state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+            state.orders = [];
+            saveCatalog();
+            saveOrders();
+            renderOwner();
+            renderHome();
+            showToast('Каталог сброшен к исходным моделям');
+          }
+          if (act === 'toggle-settings') {
+            document.getElementById('chat-settings').classList.toggle('open');
+          }
+          if (act === 'clear-chat') {
+            state.chat = [{
+              role: 'assistant',
+              text: 'История очищена. Чем помочь дальше?',
+              time: nowTime(),
+              mentions: []
+            }];
+            saveChat();
+            renderChat();
+            showToast('Чат очищен');
+          }
+          if (act === 'save-ai-settings') {
+            state.ai.mode = document.getElementById('ai-mode').value;
+            state.ai.vercelPath = document.getElementById('vercel-path').value.trim() || '/api/ai-assistant';
+            state.ai.customUrl = document.getElementById('custom-url').value.trim();
+            state.ai.customKey = document.getElementById('custom-key').value.trim();
+            state.ai.customModel = document.getElementById('custom-model').value.trim() || 'gpt-4o-mini';
+            state.ai.geminiKey = document.getElementById('gemini-key').value.trim();
+            state.ai.geminiModel = document.getElementById('gemini-model').value.trim() || 'gemini-2.5-flash';
+            saveAi();
+            syncSettingsUI();
+            showToast('Настройки ИИ сохранены');
+          }
+          if (act === 'test-vercel') {
+            testVercelApi();
+          }
+          return;
+        }
+
+        var copyEl = target.closest('[data-copy-msg]');
+        if (copyEl) {
+          var idx = Number(copyEl.getAttribute('data-copy-msg'));
+          var m = state.chat[idx];
+          if (m && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(m.text).then(function () {
+              showToast('Скопировано');
+            }).catch(function () { showToast('Выдели текст для копирования'); });
+          } else {
+            showToast('Выдели текст для копирования');
+          }
+          return;
+        }
+
+        var ownerTab = target.closest('[data-owner-tab]');
+        if (ownerTab) {
+          state.ownerTab = ownerTab.getAttribute('data-owner-tab');
+          renderOwner();
+          return;
+        }
+
+        var saveOwn = target.closest('[data-save-owner]');
+        if (saveOwn) {
+          var id = saveOwn.getAttribute('data-save-owner');
+          var row = document.querySelector('[data-owner-id="' + id + '"]');
+          var item = state.catalog.find(function (c) { return c.id === id; });
+          if (row && item) {
+            item.price = Math.max(0, Number(row.querySelector('.own-price').value) || item.price);
+            item.stock = parseStockText(row.querySelector('.own-stock').value);
+            item.visible = row.querySelector('.own-visible').checked;
+            saveCatalog();
+            renderHome();
+            showToast('Сохранено: ' + item.name);
+          }
+          return;
+        }
+
+        var ordDone = target.closest('[data-order-done]');
+        if (ordDone) {
+          var oid = ordDone.getAttribute('data-order-done');
+          var ord = state.orders.find(function (x) { return x.id === oid; });
+          if (ord) {
+            ord.status = 'Выдан';
+            saveOrders();
+            renderOwner();
+            showToast('Статус обновлён');
+          }
+          return;
+        }
+
+        var qa = target.closest('[data-quiz-activity]');
+        if (qa) {
+          state.quiz.activity = qa.getAttribute('data-quiz-activity');
+          state.quiz.step = 1;
+          renderQuiz();
+          return;
+        }
+
+        var qs = target.closest('[data-quiz-size]');
+        if (qs) {
+          var sz = Number(qs.getAttribute('data-quiz-size'));
+          state.quiz.size = sz > 0 ? sz : null;
+          state.quiz.step = 2;
+          renderQuiz();
+          return;
+        }
+
+        var qb = target.closest('[data-quiz-budget]');
+        if (qb) {
+          state.quiz.budget = Number(qb.getAttribute('data-quiz-budget'));
+          state.quiz.step = 3;
+          renderQuiz();
+          spawnConfetti();
+          return;
+        }
+
+        if (target.closest('[data-quiz-back]')) {
+          state.quiz.step = Math.max(0, state.quiz.step - 1);
+          renderQuiz();
+          return;
+        }
+
+        if (target.closest('[data-quiz-restart]')) {
+          state.quiz = { step: 0, activity: '', size: null, budget: null };
+          renderQuiz();
+          return;
+        }
+
+        if (target.id === 'product-modal') {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'filter-brand') {
+          state.filters.brand = e.target.value;
+          renderCatalog();
+        } else if (e.target.id === 'filter-cat') {
+          state.filters.category = e.target.value;
+          renderCatalog();
+        } else if (e.target.id === 'ai-mode') {
+          state.ai.mode = e.target.value;
+          syncSettingsUI();
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target.id === 'filter-price') {
+          state.filters.maxPrice = e.target.value;
+          renderCatalog();
+        } else if (e.target.id === 'chat-input') {
+          e.target.style.height = 'auto';
+          e.target.style.height = Math.min(120, e.target.scrollHeight) + 'px';
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+        if (e.target.id === 'chat-input' && e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendChatMessage(e.target.value);
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        if (e.target.id === 'chat-form') {
+          e.preventDefault();
+          sendChatMessage(document.getElementById('chat-input').value);
+        } else if (e.target.id === 'order-form') {
+          e.preventDefault();
+          var pid = e.target.getAttribute('data-product-id');
+          var item = state.catalog.find(function (c) { return c.id === pid; });
+          if (!item) return;
+          var size = Number(document.getElementById('ord-size').value);
+          var customer = document.getElementById('ord-name').value.trim();
+          var phone = document.getElementById('ord-phone').value.trim();
+          if (item.stock[size] > 0) item.stock[size] -= 1;
+          state.orders.push({
+            id: 'ord-' + Date.now(),
+            itemId: item.id,
+            itemName: item.name,
+            size: size,
+            price: item.price,
+            customer: customer,
+            phone: phone,
+            status: 'Новый',
+            createdAt: nowTime()
+          });
+          saveCatalog();
+          saveOrders();
+          spawnConfetti();
+          document.getElementById('modal-content').innerHTML =
+            '<div style="text-align:center;padding:12px 0;">' +
+              '<svg class="check-circle" viewBox="0 0 64 64"><path class="ring" d="M32 6 A26 26 0 1 1 31.9 6"/><path class="tick" d="M20 33 L28 41 L45 23"/></svg>' +
+              '<h3 style="margin:0 0 8px;font-size:22px;font-weight:900;">Заказ оформлен!</h3>' +
+              '<p class="muted" style="margin:0 0 18px;">' + esc(item.name) + ', размер ' + esc(size) + '. Оплата при получении — мы скоро свяжемся.</p>' +
+              '<button type="button" class="btn btn-primary btn-sm" data-action="close-modal">Готово</button>' +
+            '</div>';
+          renderCatalog();
+        } else if (e.target.id === 'add-model-form') {
+          e.preventDefault();
+          var name = document.getElementById('new-name').value.trim();
+          var brand = document.getElementById('new-brand').value.trim();
+          var cat = document.getElementById('new-cat').value;
+          var price = Number(document.getElementById('new-price').value) || 800000;
+          var stock = parseStockText(document.getElementById('new-stock').value);
+          var style = document.getElementById('new-style').value;
+          if (!name) return;
+          state.catalog.push({
+            id: 'm-' + Date.now(),
+            name: name,
+            brand: brand || 'Бренд',
+            category: cat,
+            price: price,
+            stock: Object.keys(stock).length ? stock : { 41: 2, 42: 2 },
+            visible: true,
+            style: style,
+            desc: 'Новая модель каталога Toyami Run.'
+          });
+          saveCatalog();
+          e.target.reset();
+          renderOwner();
+          renderHome();
+          showToast('Модель добавлена: ' + name);
+        }
+      });
+
+      // Subtle 3D tilt + spotlight follow on sneaker cards
+      document.addEventListener('pointermove', function (e) {
+        var card = e.target.closest('[data-tilt-card]');
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        var svg = card.querySelector('.shoe-svg');
+        if (svg) {
+          var rx = ((y / rect.height) - 0.5) * -10;
+          var ry = ((x / rect.width) - 0.5) * 12;
+          svg.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(1.04)';
+        }
+      });
+
+      document.addEventListener('pointerout', function (e) {
+        var card = e.target.closest('[data-tilt-card]');
+        if (card && !card.contains(e.relatedTarget)) {
+          var svg = card.querySelector('.shoe-svg');
+          if (svg) svg.style.transform = '';
+        }
+      });
+
+      // Init
+      renderHome();
+      syncSettingsUI();
+      observeReveals();
+    })();
+  </script>
+</body>
+</html>
